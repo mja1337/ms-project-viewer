@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "build:mpxj": "node vendor/mpxj-ts/build.mjs",
-    "gen:sample": "node scripts/gen-sample-mspdi.mjs"
+    "gen:sample": "node scripts/gen-sample-mspdi.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "dhtmlx-gantt": "10.0.3"
