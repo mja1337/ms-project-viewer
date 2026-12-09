@@ -23,6 +23,8 @@ A proposed plan for adding editing is in [docs/editor-plan.md](docs/editor-plan.
 
 - The file is read with the browser's File API and parsed in JavaScript on
   your device. There is no upload and no backend.
+- `?latest=1` can store a folder handle in this browser so the newest plan
+  opens again. The handle is not the file, and the file is still not uploaded.
 - The built page carries a Content Security Policy with
   `connect-src 'none'` and `form-action 'none'`, so the page cannot send
   data anywhere, even by mistake.
@@ -32,6 +34,20 @@ A proposed plan for adding editing is in [docs/editor-plan.md](docs/editor-plan.
   upload files to third parties, so they are **not** used.
 - Do not commit plans to this repo. `test-files/` holds only public MPXJ
   samples and a generated, fictional plan.
+
+## Open the newest file in a folder
+
+Visit the viewer with `?latest=1`
+(`https://mja1337.github.io/ms-project-viewer/?latest=1`) to open the newest
+`.mpp` or `.mpt` in a folder you choose once. Newest means the latest
+**modified** time. The browser cannot see a created date, and files in
+subfolders are not checked.
+
+Chrome or Edge is required. The page stores only that folder handle in this
+browser (IndexedDB on this site), not the file. After a restart, the browser
+usually asks for one click to use the folder again. A handle saved on
+localhost does not apply to the published site, or the other way around.
+Safari and Firefox have no folder access; use **Open file…** there.
 
 ## Run it locally
 
@@ -70,6 +86,8 @@ Known limits:
 
 ```
 index.html, src/main.js     page shell, file open, tabs
+src/latestPick.js            which .mpp / .mpt counts as newest (?latest=1)
+src/latestFolder.js          saved folder, permission, and scan (?latest=1)
 src/readers/index.js         reader registry: the one swappable step
   mpxjTs.js                  reader 1: mpxj-ts, loaded at runtime from public/vendor/mpxj-ts/mpxj.mjs
   mspdiNative.js             reader 2: built-in Project XML reader (MIT, no dependencies)

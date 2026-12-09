@@ -4,6 +4,7 @@ import { buildViewModel } from './model.js';
 import { renderGantt, clearGantt, setZoom, resizeGantt, selectInGantt, expandAll } from './views/gantt.js';
 import { renderTasks, renderLinks, renderResources, renderDetails } from './views/tables.js';
 import { esc, fmtDate } from './format.js';
+import { startLatest } from './latestFolder.js';
 
 const $ = (s) => document.querySelector(s);
 const fileInput = $('#file-input');
@@ -29,7 +30,7 @@ const HINTS = {
 };
 
 async function open(file) {
-  if (!file) return;
+  if (!file) return { ok: false };
   setStatus(`Reading <b>${esc(file.name)}</b> in your browser…`);
   document.body.classList.add('busy');
   try {
@@ -56,10 +57,12 @@ async function open(file) {
     renderResources($('#tab-resources'), vm);
     showTab('gantt');
     $('#zoom').value = renderGantt($('#gantt'), vm, select);
+    return { ok: true, reader, warnings: vm.meta.warnings, fallbackErrors };
   } catch (e) {
     console.warn('Could not read file:', e);
     clearView();
     setStatus(`<b>Could not open ${esc(file.name)}.</b> ${esc(e.message)}<br>${esc(HINTS[e.code] || HINTS.format)}`, 'error');
+    return { ok: false };
   } finally {
     document.body.classList.remove('busy');
     fileInput.value = '';
@@ -108,3 +111,5 @@ window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.c
 window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
 window.addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('dragging'); open(e.dataTransfer.files[0]); });
 window.addEventListener('resize', () => { if (currentTab === 'gantt') resizeGantt(); });
+
+if (new URLSearchParams(location.search).get('latest') === '1') startLatest({ open, setStatus });

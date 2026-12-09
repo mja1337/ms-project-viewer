@@ -14,6 +14,11 @@ select { font: inherit; padding: 4px; border-radius: 6px; border: 1px solid var(
 .privacy { margin-left: auto; color: #067647; font-size: 13px; }
 .status { padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .status.info { background: #eef4ff; } .status.ok { background: #ecfdf3; } .status.warn { background: #fffaeb; } .status.error { background: #fef3f2; color: #912018; }
+.latest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: #fff; font-size: 13px; }
+.latest[hidden] { display: none !important; }
+.latest p { margin: 0; flex: 1 1 18rem; }
+.latest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.latest label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .project-head { padding: 10px 14px 4px; }
 .project-head h1 { font-size: 18px; margin: 0 0 4px; }
